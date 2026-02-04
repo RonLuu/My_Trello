@@ -9,7 +9,6 @@ const LoginPage = () => {
           <img
             className="h-15 mt-6 mb-6"
             src="skipli_logo.png"
-            alt="Your Company"
           />
         </div>
 
