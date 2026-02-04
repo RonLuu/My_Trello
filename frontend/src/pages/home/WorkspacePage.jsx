@@ -1,12 +1,16 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { FiBell } from "react-icons/fi";
 import { RxDashboard } from "react-icons/rx";
 import SideBar from "../../component/SideBar.jsx"
 import WorkSpace from "../../component/WorkSpace.jsx"
 const WorkspacePage = () => {
+
+  const [currentWorkspace, setCurrentWorkspace] = useState(null)
+  const workspaces = ["My Trello Board1", "My Trello Board2"]
+
   return (
     <div className='flex flex-col h-screen w-screen'>
-      <div className='flex justify-between items-center w-screen h-15 bg-[#242A30]'>
+      <div className='flex justify-between items-center w-screen h-15 bg-[#2B3035]'>
         <div className='flex items-center ml-5 gap-3'>
           <div><RxDashboard size={27} /></div>
           <div>
@@ -25,9 +29,23 @@ const WorkspacePage = () => {
         </div>
 
       </div>
-      <div className='flex flex-1 gap-25 w-screen bg-[#2F3840] pt-14 pl-20 pr-20'>
+      <div className='flex flex-1 gap-25 w-screen bg-[#2F3840]'>
         <SideBar/>
-        <WorkSpace/>
+        {!currentWorkspace && 
+          <div className='flex-1 h-150 pt-10'>
+            <h1 className='text-xl text-gray-100 mb-5'>Your workspaces</h1>
+            <div className='flex gap-7'>
+              {workspaces.length != 0 && workspaces.map((workspace) => (
+                <div className='flex justify-center items-center border rounded bg-white h-30 w-50'>
+                  {workspace}
+                </div>
+              ))}
+              <div className='flex justify-center items-center border rounded border-gray-100 h-30 w-50'>
+                <button className='text-gray-100'>+ Create a new board</button>
+              </div>
+            </div>
+          </div>
+        }
       </div>
     </div>
   )
