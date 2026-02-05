@@ -8,7 +8,7 @@ const Card = ({card, id}) => {
   const style = transform ? {
     transform: `translate3d(${transform.x}px, ${transform.y}px, 0)`,
   } : undefined;
-
+  // TODO Add card schedule modal
   return (
     <div 
       ref={setNodeRef} 
