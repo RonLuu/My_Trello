@@ -15,46 +15,6 @@ export const initialiseFireStoreDB = () => {
 }
     
 
-export const uploadEmailVerification = async ({ email, verificationCode }) => {
-    try {
-        const data = {
-            email: email,
-            verification_code: verificationCode,
-        };
-    
-        await fireStoreDB.collection("Signin_queue").add(data);    
-    } catch (error) {
-        console.log("Error in uploadEmailVerification\n", error.message)
-    }
-};
-
-export const checkExistedEmailinSigninQueue = async({email}) => {
-    const querySnapshot = await fireStoreDB.collection("Signin_queue").where("email", "==", email).limit(1).get()
-    return !querySnapshot.empty
+export const getFireStoreDB = () => {
+    return fireStoreDB
 }
-
-export const checkEmailVerification = async({email, verificationCode}) => {
-    const querySnapshot = await fireStoreDB.collection("Signin_queue").where("email", "==", email).limit(1).get();
-    const data = querySnapshot.docs[0].data();
-    return data.verification_code === verificationCode
-}
-
-export const uploadEmail = async({email}) => {
-    try {
-        const documentRef = fireStoreDB.collection("Users").doc();
-        await documentRef.set({
-            id: documentRef.id,
-            email: email,
-        })
-
-        return {id: documentRef.id, email:email}
-    } catch (error) {
-        console.log("Error in uploadEmail\n", error.message)
-    }
-}
-
-export const checkExistedEmailinUser = async({email}) => {
-    const querySnapshot = await fireStoreDB.collection("Users").where("email", "==", email).limit(1).get()
-    return !querySnapshot.empty
-}
-export default fireStoreDB

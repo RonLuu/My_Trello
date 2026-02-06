@@ -1,5 +1,10 @@
 import nodemailer from 'nodemailer'
-import { checkExistedEmailinSigninQueue, uploadEmailVerification, checkEmailVerification, uploadEmail, checkExistedEmailinUser } from '../database/firebase.js';
+import { 
+    checkEmailVerificationtoSignup, 
+    checkExistedEmailinSignupQueue, 
+    checkExistedEmailinUser, 
+    sendEmailVerificationtoSignup, 
+    createUser } from '../database/signup.db.handler.js';
 
 export const requestSignup = async (req, res) => {
     try {
@@ -8,13 +13,16 @@ export const requestSignup = async (req, res) => {
         if (!email || !emailRegex.test(email)) {
             return res.status(400).json({error: "Invalid email"})
         }
-        
-        if (await checkExistedEmailinSigninQueue({email:email})) {
+        if (await checkExistedEmailinUser({email:email})) {
             return res.status(400).json({error: "Email existed"})
+        }
+        
+        if (await checkExistedEmailinSignupQueue({email:email})) {
+            return res.status(400).json({error: "A verification code has been to this email"})
         }
 
         const verificationCode = Math.floor(100000 + Math.random() * 900000).toString();
-        await uploadEmailVerification({ email: email, verificationCode: verificationCode });
+        await sendEmailVerificationtoSignup({ email: email, verificationCode: verificationCode });
 
         // TODO Switch to RESEND
         const testAccount = await nodemailer.createTestAccount()
@@ -50,12 +58,12 @@ export const signup = async (req, res) => {
             return res.status(400).json({ error: "Email existed" })
         }
 
-        if (! await checkEmailVerification({ email: email, verificationCode: verificationCode })) {
+        if (! await checkEmailVerificationtoSignup({ email: email, verificationCode: verificationCode })) {
             return res.status(400).json({ error: "Incorrect verification code" })
         }
         // TODO: document deletion in queued emails
 
-        const data = await uploadEmail({email: email})
+        const data = await createUser({email: email})
 
         return res.status(201).json(data)
     } catch (error) {
