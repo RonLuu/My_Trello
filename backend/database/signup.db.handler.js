@@ -23,7 +23,6 @@ export const sendEmailVerificationtoSignup = async ({ email, verificationCode })
     }
 };
 
-
 export const checkEmailVerificationtoSignup = async ({ email, verificationCode }) => {
     const querySnapshot = await getFireStoreDB().collection("Signup_queue").where("email", "==", email).limit(1).get();
     const data = querySnapshot.docs[0].data();
