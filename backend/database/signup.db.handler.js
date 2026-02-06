@@ -40,6 +40,6 @@ export const createUser = async ({ email }) => {
 
         return { id: documentRef.id, email: email }
     } catch (error) {
-        console.log("Error in uploadEmail\n", error.message)
+        console.log("Error in createUser\n", error.message)
     }
 }
