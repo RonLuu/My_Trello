@@ -20,38 +20,41 @@ export const uploadEmailVerification = async ({ email, verificationCode }) => {
         const data = {
             email: email,
             verification_code: verificationCode,
-            created_at: admin.firestore.FieldValue.serverTimestamp(),
-            // TODO: set to 10 minutes
-            expires_at: admin.firestore.Timestamp.fromDate(new Date(Date.now() + 60 * 1000))
         };
     
-        await fireStoreDB.collection("Queued_emails").add(data);    
+        await fireStoreDB.collection("Signin_queue").add(data);    
     } catch (error) {
         console.log("Error in uploadEmailVerification\n", error.message)
     }
 };
 
-export const checkExistedEmail = async({email}) => {
-    const querySnapshot = await fireStoreDB.collection("Queued_emails").where("email", "==", email).limit(1).get()
+export const checkExistedEmailinSigninQueue = async({email}) => {
+    const querySnapshot = await fireStoreDB.collection("Signin_queue").where("email", "==", email).limit(1).get()
     return !querySnapshot.empty
 }
 
 export const checkEmailVerification = async({email, verificationCode}) => {
-    const querySnapshot = await fireStoreDB.collection("Queued_emails").where("email", "==", email).limit(1).get();
+    const querySnapshot = await fireStoreDB.collection("Signin_queue").where("email", "==", email).limit(1).get();
     const data = querySnapshot.docs[0].data();
     return data.verification_code === verificationCode
 }
 
 export const uploadEmail = async({email}) => {
     try {
-        const data = {
-            user: email,
-            created_at: admin.firestore.FieldValue.serverTimestamp(),
-        };
-        
-        await fireStoreDB.collection("Users").add(data);
+        const documentRef = fireStoreDB.collection("Users").doc();
+        await documentRef.set({
+            id: documentRef.id,
+            email: email,
+        })
+
+        return {id: documentRef.id, email:email}
     } catch (error) {
         console.log("Error in uploadEmail\n", error.message)
     }
+}
+
+export const checkExistedEmailinUser = async({email}) => {
+    const querySnapshot = await fireStoreDB.collection("Users").where("email", "==", email).limit(1).get()
+    return !querySnapshot.empty
 }
 export default fireStoreDB
