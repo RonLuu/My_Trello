@@ -25,7 +25,7 @@ export const getBoardsFromDatabase = async ({ userId }) => {
         }))
         return boards
     } catch (error) {
-        console.log("Error in createBoard\n", error.message)
+        console.log("Error in getBoardsFromDatabase\n", error.message)
     }
 }
 
@@ -85,8 +85,6 @@ export const deleteBoardFromDatabase = async ({ userId, boardId }) => {
             return null
         }
         
-        
-        console.log(userIdBoard)
         await getFireStoreDB().collection("Boards").doc(boardId).delete();
 
         return true

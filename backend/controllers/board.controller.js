@@ -41,7 +41,7 @@ export const getBoards = async (req, res) => {
     try {
         const userId = await getUserIdFromToken(req)
         const data = await getBoardsFromDatabase({userId:userId})
-        return res.status(201).json(data)
+        return res.status(200).json(data)
     } catch (error) {
         console.log("Error in getBoards\n", error)
         return res.status(500).json({error:"Internal Server Error"})   
@@ -72,7 +72,7 @@ export const putBoard = async (req, res) => {
         }
         return res.status(200).json(data)
     } catch (error) {
-        console.log("Error in getBoard\n", error)
+        console.log("Error in putBoard\n", error)
         return res.status(500).json({error:"Internal Server Error"})   
     }
 }
