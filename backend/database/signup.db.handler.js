@@ -1,13 +1,13 @@
 import { getFireStoreDB } from "./firebase.js";
 
 export const checkExistedEmailinUser = async ({ email }) => {
-    const querySnapshot = await getFireStoreDB().collection("Users").where("email", "==", email).limit(1).get()
-    return !querySnapshot.empty
+    const queryDocument = await getFireStoreDB().collection("Users").where("email", "==", email).limit(1).get()
+    return !queryDocument.empty
 }
 
 export const checkExistedEmailinSignupQueue = async ({ email }) => {
-    const querySnapshot = await getFireStoreDB().collection("Signup_queue").where("email", "==", email).limit(1).get()
-    return !querySnapshot.empty
+    const queryDocument = await getFireStoreDB().collection("Signup_queue").where("email", "==", email).limit(1).get()
+    return !queryDocument.empty
 }
 
 export const sendEmailVerificationtoSignup = async ({ email, verificationCode }) => {
@@ -24,8 +24,8 @@ export const sendEmailVerificationtoSignup = async ({ email, verificationCode })
 };
 
 export const checkEmailVerificationtoSignup = async ({ email, verificationCode }) => {
-    const querySnapshot = await getFireStoreDB().collection("Signup_queue").where("email", "==", email).limit(1).get();
-    const data = querySnapshot.docs[0].data();
+    const queryDocument = await getFireStoreDB().collection("Signup_queue").where("email", "==", email).limit(1).get();
+    const data = queryDocument.docs[0].data();
     return data.verification_code === verificationCode
 }
 
