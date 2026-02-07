@@ -2,8 +2,8 @@ import { getFireStoreDB } from "./firebase.js"
 
 export const getCardsFromDatabase = async ({boardId}) => {
     try {
-        const querySnapshot = await getFireStoreDB().collection("Cards").where("boardId","==",boardId).get();
-        const cards = querySnapshot.docs.map(doc => ({
+        const queryDocument = await getFireStoreDB().collection("Cards").where("boardId","==",boardId).get();
+        const cards = queryDocument.docs.map(doc => ({
             id: doc.id,
             name: doc.data().name,
             description: doc.data().description
@@ -45,6 +45,39 @@ export const getCardFromDatabase = async ({ cardId }) => {
         return data
     } catch (error) {
         console.log("Error in getCardFromDatabase\n", error.message)
+    }
+}
+
+export const getCardByUserFromDatabase = async ({boardId, userId}) => {
+    try {
+        const queryDocumentForCard = await getFireStoreDB().collection("Cards").where("boardId", "==", boardId).get();
+        if (queryDocumentForCard.empty) {
+            return null
+        }
+        const data = []
+
+        for (const cardDocument of queryDocumentForCard.docs) {
+            const cardId = cardDocument.id;
+            const queryDocumentForTask = await getFireStoreDB().collection("Tasks").where("cardId", "==", cardId).get();
+            for (const taskDocument of queryDocumentForTask.docs) {
+                const taskData = taskDocument.data()
+                if (taskData.memberIds.includes(userId)) 
+                {
+                    const cardData = cardDocument.data()
+                    data.push({
+                        id: cardId,
+                        name: cardData.name,
+                        description: cardData.description,
+                        tasks_count: queryDocumentForTask.size,
+                        list_member: taskData.memberIds
+                    })
+                }
+            }
+        }
+        return data
+        
+    } catch (error) {
+        console.log("Error in getCardByUserFromDatabase\n", error.message)
     }
 }
 

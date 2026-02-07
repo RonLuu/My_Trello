@@ -2,8 +2,9 @@ import {
     createCardFromDatabase, 
     getCardsFromDatabase, 
     getCardFromDatabase,
+    getCardByUserFromDatabase,
     putCardFromDatabase, 
-    deleteCardFromDatabase
+    deleteCardFromDatabase,
 } from "../database/card.db.handler.js"
 
 export const getCards = async (req, res) => {
@@ -34,16 +35,30 @@ export const createCard = async (req, res) => {
 
 export const getCard = async (req, res) => {
     try {
-            const { id } = req.params
-            const data = await getCardFromDatabase({cardId: id})
-            if (!data) {
-                return res.status(404).json({ error: "Card not found" });
-            }
-            return res.status(200).json(data)
-        } catch (error) {
-            console.log("Error in getCard\n", error)
-            return res.status(500).json({error:"Internal Server Error"})   
+        const { id } = req.params
+        const data = await getCardFromDatabase({cardId: id})
+        if (!data) {
+            return res.status(404).json({ error: "Card not found" });
         }
+        return res.status(200).json(data)
+    } catch (error) {
+        console.log("Error in getCard\n", error)
+        return res.status(500).json({error:"Internal Server Error"})   
+    }
+}
+
+export const getCardsByUser = async (req, res) => {
+    try {
+        const { boardId, userId } = req.params
+        const data = await getCardByUserFromDatabase({ boardId, userId })
+        if (!data) {
+            return res.status(404).json({ error: "Card not found" });
+        }
+        return res.status(200).json(data)
+    } catch (error) {
+        console.log("Error in getCard\n", error)
+        return res.status(500).json({ error: "Internal Server Error" })
+    }
 }
 
 export const putCard = async (req, res) => {
@@ -63,15 +78,15 @@ export const putCard = async (req, res) => {
 
 export const deleteCard = async (req, res) => {
     try {
-            const { id } = req.params
-            const data = await deleteCardFromDatabase({ cardId: id })
-            if (!data) {
-                return res.status(404).json({ error: "Card not found" });
-            }
-    
-            return res.status(204).json({message:"Delete card successfully"})
-        } catch (error) {
-            console.log("Error in deleteCard\n", error)
-            return res.status(500).json({ error: "Internal Server Error" })
+        const { id } = req.params
+        const data = await deleteCardFromDatabase({ cardId: id })
+        if (!data) {
+            return res.status(404).json({ error: "Card not found" });
         }
+
+        return res.status(204).json({message:"Delete card successfully"})
+    } catch (error) {
+        console.log("Error in deleteCard\n", error)
+        return res.status(500).json({ error: "Internal Server Error" })
+    }
 }
