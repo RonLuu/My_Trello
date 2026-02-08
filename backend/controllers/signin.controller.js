@@ -58,11 +58,15 @@ export const signin = async (req, res) => {
 
         // TODO: document deletion in queued emails
         const userId = await getUserId({email:email});
+        if (!userId) {
+            return res.status(404).json({ error: "Email not found" })
+        }
         const token = jwt.sign({userId}, process.env.JWT_SECRET, {expiresIn:'7d'})
+        
         // TODO: alternative sign in
         return res.status(200).json({accessToken:token})
     } catch (error) {
-        console.log("Error in signup controller", error.message)
+        console.log("Error in signin controller", error.message)
         res.status(500).json({ error: "Internal server error" })
     }
 }

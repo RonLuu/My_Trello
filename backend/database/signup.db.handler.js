@@ -1,4 +1,5 @@
 import { getFireStoreDB } from "./firebase.js";
+import jwt from 'jsonwebtoken';
 
 export const checkExistedEmailinUser = async ({ email }) => {
     const queryDocument = await getFireStoreDB().collection("Users").where("email", "==", email).limit(1).get()
@@ -37,9 +38,11 @@ export const createUser = async ({ email }) => {
             id: documentRef.id,
             email: email,
         })
-
-        return { id: documentRef.id, email: email }
+        
+        const token = jwt.sign({ userId: documentRef.id }, process.env.JWT_SECRET, {expiresIn:'7d'})
+        return { id: documentRef.id, email: email, accessToken: token }
     } catch (error) {
         console.log("Error in createUser\n", error.message)
+        return null
     }
 }

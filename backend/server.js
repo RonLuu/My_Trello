@@ -9,8 +9,8 @@ const PORT = process.env.PORT || 5000
 const app = express()
 app.use(express.json())
 
-app.use("/auth",authRoute)
-app.use("/boards",boardRoute)
+app.use("/api/auth",authRoute)
+app.use("/api/boards",boardRoute)
 
 app.listen(PORT, ()=>{
     console.log("App is listening on", PORT)

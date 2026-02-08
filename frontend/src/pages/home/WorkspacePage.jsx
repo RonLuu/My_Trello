@@ -6,7 +6,7 @@ import WorkSpace from "../../component/WorkSpace.jsx"
 import Task from "../../component/Task.jsx"
 const WorkspacePage = () => {
 
-  const [currentWorkspace] = useState("My Trello Board1")
+  const [currentWorkspace] = useState("")
   const workspaces = ["My Trello Board1", "My Trello Board2"]
 
   return (

@@ -62,9 +62,7 @@ export const signup = async (req, res) => {
             return res.status(400).json({ error: "Incorrect verification code" })
         }
         // TODO: document deletion in queued emails
-
         const data = await createUser({email: email})
-
         return res.status(201).json(data)
     } catch (error) {
         console.log("Error in signup controller", error.message)
