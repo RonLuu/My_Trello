@@ -10,7 +10,7 @@ import {
 
 export const createBoard = async (req, res) => {
     try {
-        const userId = req.useId
+        const userId = req.userId
         const {name, description} = req.body
         const data = await createBoardFromDatabase({userId:userId, boardName: name, boardDescription: description})
         return res.status(201).json(data)
